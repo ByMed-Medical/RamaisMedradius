@@ -1633,6 +1633,14 @@
   },
   {
     "local": "MEDRADIUS MANGABEIRAS",
+    "setor": "CANTINA",
+    "subsetor": "CANTINA",
+    "ramal": "650",
+    "Workstation": "",
+    "colaborador": "KARIANA"
+  },
+  {
+    "local": "MEDRADIUS MANGABEIRAS",
     "setor": "RECEPÇÃO 2 - 3º ANDAR",
     "subsetor": "GUICHE 2",
     "ramal": "651",
