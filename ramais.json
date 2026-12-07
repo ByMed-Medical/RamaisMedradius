@@ -1681,6 +1681,15 @@
   },
   {
     "local": "MEDRADIUS MANGABEIRAS",
+    "setor": "CALL CENTER MANGABEIRAS",
+    "subsetor": "CALL CENTER",
+    "ramal": "610",
+    "Workstation": "172.18.13.104",
+    "colaborador": "BEATRIZ HEIDY"
+  },
+  
+  {
+    "local": "MEDRADIUS MANGABEIRAS",
     "setor": "MARCAÇÃO DE EXAME - 2º ANDAR",
     "subsetor": "GUICHE 1 | GUICHE 2",
     "ramal": "611",
