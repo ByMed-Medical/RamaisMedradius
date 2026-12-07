@@ -50,10 +50,10 @@
   {
     "local": "MEDRADIUS CLINICA",
     "setor": "CALLCENTER",
-    "subsetor": "1",
+    "subsetor": "COORDENADOR",
     "ramal": "104",
     "Workstation": "172.18.2.22",
-    "colaborador": ""
+    "colaborador": "CLAUDENICE"
   },
   {
     "local": "MEDRADIUS CLINICA",
@@ -66,10 +66,18 @@
   {
     "local": "MEDRADIUS CLINICA",
     "setor": "CALLCENTER",
-    "subsetor": "3",
+    "subsetor": "LIDER",
     "ramal": "106",
     "Workstation": "172.18.3.70",
-    "colaborador": ""
+    "colaborador": "ALISSON"
+  },
+  {
+    "local": "MEDRADIUS MANGABEIRAS",
+    "setor": "CALLCENTER MANGABEIRAS",
+    "subsetor": "LIDER",
+    "ramal": "610",
+    "Workstation": "172.18.13.104",
+    "colaborador": "BEATRIZ HEIDY"
   },
   {
     "local": "MEDRADIUS CLINICA",
@@ -1680,21 +1688,12 @@
     "colaborador": ""
   },
   {
-    "local": "MEDRADIUS MANGABEIRAS",
-    "setor": "CALL CENTER MANGABEIRAS",
-    "subsetor": "CALL CENTER",
-    "ramal": "610",
-    "Workstation": "172.18.13.104",
-    "colaborador": "BEATRIZ HEIDY"
-  },
-  
-  {
-    "local": "MEDRADIUS MANGABEIRAS",
-    "setor": "MARCAÇÃO DE EXAME - 2º ANDAR",
-    "subsetor": "GUICHE 1 | GUICHE 2",
-    "ramal": "611",
-    "Workstation": "flreuniao01",
-    "colaborador": "Maria Luiza"
+   "local": "MEDRADIUS MANGABEIRAS",
+   "setor": "MARCAÇÃO DE EXAME - 2º ANDAR",
+   "subsetor": "GUICHE 1 | GUICHE 2",
+   "ramal": "611",
+   "Workstation": "flreuniao01",
+   "colaborador": "Maria Luiza"
   },
   {
     "local": "MEDRADIUS MANGABEIRAS",
