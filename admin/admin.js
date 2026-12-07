@@ -8,10 +8,10 @@
   const sessionKey = 'medradius-admin-tab-session';
   const idleLimit = 15 * 60 * 1000;
   let sessionData = null, lastStoredActivity = 0;
-  function clearSession() { token = ''; sessionData = null; workstations.clear(); const audit = $('auditDialog'); if (audit.open) audit.close(); $('auditList').replaceChildren(); try { sessionStorage.removeItem(sessionKey); } catch (_) {} }
+  function clearSession() { token = ''; sessionData = null; workstations.clear(); try { sessionStorage.removeItem(sessionKey); } catch (_) {} }
   function storeSession() { if (!sessionData) return; try { sessionStorage.setItem(sessionKey, JSON.stringify(sessionData)); } catch (_) {} }
   function markActivity() { if (!sessionData) return; const now = Date.now(); if (now - sessionData.lastActive >= idleLimit || now >= sessionData.expiresAt) { expireSession(); return; } sessionData.lastActive = now; if (now - lastStoredActivity > 5000) { storeSession(); lastStoredActivity = now; } }
-  function expireSession() { if (!sessionData) return; const oldToken = token; clearSession(); rows = []; $('dashboard').hidden = true; $('logout').hidden = true; $('auditButton').hidden = true; $('loginPanel').hidden = false; message('Sua sessão terminou. Entre novamente para continuar.'); if (oldToken) fetch(url + '/auth/v1/logout', {method:'POST', headers:{apikey:key, Authorization:'Bearer ' + oldToken}}).catch(() => {}); }
+  function expireSession() { if (!sessionData) return; const oldToken = token; clearSession(); rows = []; $('dashboard').hidden = true; $('logout').hidden = true; $('loginPanel').hidden = false; message('Sua sessão terminou. Entre novamente para continuar.'); if (oldToken) fetch(url + '/auth/v1/logout', {method:'POST', headers:{apikey:key, Authorization:'Bearer ' + oldToken}}).catch(() => {}); }
   ['pointerdown','keydown','input','touchstart'].forEach(event => document.addEventListener(event, markActivity, {passive:true}));
   window.addEventListener('pagehide', () => { if (sessionData) storeSession(); });
   setInterval(() => { if (sessionData && (Date.now() - sessionData.lastActive >= idleLimit || Date.now() >= sessionData.expiresAt)) expireSession(); }, 30000);
@@ -23,7 +23,7 @@
   const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   async function request(path, options = {}, auth = token) {
     const res = await fetch(url + path, { ...options, headers: { apikey: key, ...(auth ? { Authorization: 'Bearer ' + auth } : {}), 'Content-Type': 'application/json', ...options.headers } });
-    if (!res.ok) { if (res.status === 401) { clearSession(); $('dashboard').hidden = true; $('logout').hidden = true; $('auditButton').hidden = true; $('loginPanel').hidden = false; } throw new Error('Não foi possível concluir a operação. Confira suas permissões ou entre novamente.'); }
+    if (!res.ok) { if (res.status === 401) { clearSession(); $('dashboard').hidden = true; $('logout').hidden = true; $('loginPanel').hidden = false; } throw new Error('Não foi possível concluir a operação. Confira suas permissões ou entre novamente.'); }
     return res.status === 204 ? null : res.json();
   }
   async function load() { let data, machines; try { [data, machines] = await Promise.all([request('/rest/v1/ramais?select=id,local,setor,subsetor,ramal,colaborador&order=local.asc,setor.asc,ramal.asc'), request('/rest/v1/ramal_workstations?select=ramal_id,valor')]); } catch (_) { throw new Error('Não foi possível carregar os dados administrativos. Verifique a conexão e a instalação da atualização do banco.'); } rows = data; workstations = new Map(machines.map(item => [item.ramal_id, item.valor])); render(); }
@@ -90,7 +90,7 @@
   document.addEventListener('click', event => { if (!$('unitDropdown').contains(event.target)) $('unitDropdown').open = false; });
   $('unitDropdown').addEventListener('keydown', event => { if (event.key === 'Escape' && $('unitDropdown').open) { event.preventDefault(); $('unitDropdown').open = false; $('unitDropdown').querySelector('summary').focus(); } });
   async function remove(r) { if (!confirm(`Excluir o ramal ${r.ramal} de ${r.setor}?`)) return; try { const deleted = await request('/rest/v1/ramais?id=eq.'+encodeURIComponent(r.id), {method:'DELETE',headers:{Prefer:'return=representation'}}); if (!deleted || deleted.length !== 1) throw new Error('A exclusão não foi autorizada.'); await load(); message('Ramal excluído.'); } catch(e) { message(e.message,true); } }
-  function showDashboard() { $('loginPanel').hidden=true; $('dashboard').hidden=false; $('logout').hidden=false; $('auditButton').hidden=false; message(''); $('dashboardTitle').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  function showDashboard() { $('loginPanel').hidden=true; $('dashboard').hidden=false; $('logout').hidden=false; message(''); $('dashboardTitle').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   $('loginForm').addEventListener('submit', async e => { e.preventDefault(); message('Entrando...'); try { const session = await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})},''); token=session.access_token; const admin = await request('/rest/v1/admin_users?select=user_id&user_id=eq.'+encodeURIComponent(session.user.id)); if (!admin.length) { token=''; throw new Error('Esta conta não possui permissão de administrador.'); } try { if ($('rememberEmail').checked) localStorage.setItem('medradius-admin-email', $('email').value.trim()); else localStorage.removeItem('medradius-admin-email'); } catch (_) {} $('password').value=''; await load(); sessionData = {accessToken:token, userId:session.user.id, expiresAt:Date.now() + (Number(session.expires_in) || 3600) * 1000, lastActive:Date.now()}; storeSession(); showDashboard(); } catch(e) { clearSession(); $('password').value=''; message(e.message,true); } });
   $('editorForm').addEventListener('submit', async event => {
     event.preventDefault(); $('editorMessage').textContent = '';
@@ -108,28 +108,6 @@
       $('editor').close(); await load(); message('Ramal salvo com sucesso.');
     } catch (_) { $('editorMessage').textContent = 'Não foi possível salvar. Confira a conexão e se a atualização do banco foi instalada.'; }
   });
-  let auditOffset = 0;
-  async function fetchAudit(reset = false) {
-    if (reset) { auditOffset = 0; $('auditList').replaceChildren(); }
-    $('auditStatus').textContent = 'Carregando histórico...'; $('auditMore').hidden = true;
-    try {
-      const entries = await request('/rest/v1/ramais_auditoria?select=id,ocorrido_em,acao,origem,ramal_id,usuario_id,ip_origem,antes,depois&order=ocorrido_em.desc,id.desc&limit=51&offset=' + auditOffset);
-      const page = entries.slice(0,50); const labels = {local:'Unidade',setor:'Setor',subsetor:'Subsetor',ramal:'Ramal',colaborador:'Colaborador',valor:'IP / workstation'};
-      for (const item of page) {
-        const article = document.createElement('article'); article.className='audit-entry'; const top=document.createElement('div'); top.className='audit-entry-top';
-        const title=document.createElement('strong'); const record=item.depois||item.antes||{}; const action={INSERT:'Adicionado',UPDATE:'Alterado',DELETE:'Excluído'}[item.acao]||item.acao; title.textContent=action + (item.origem==='ramal_workstations' ? ' · IP / workstation' : ' · ramal') + (record.ramal ? ' ' + record.ramal : '');
-        if (item.origem === 'ramal_workstations') { const match = rows.find(row => row.id === item.ramal_id); title.textContent += match ? ' · ramal ' + match.ramal : ' · registro ' + item.ramal_id; }
-        const time=document.createElement('time'); time.dateTime=item.ocorrido_em; time.textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full',timeStyle:'medium',timeZone:'America/Sao_Paulo'}).format(new Date(item.ocorrido_em)); top.append(title,time); article.append(top);
-        const meta=document.createElement('p'); meta.className='audit-meta'; meta.textContent='Usuário: ' + (item.usuario_id || 'operação técnica') + ' · IP de origem: ' + (item.ip_origem || 'não disponível'); article.append(meta);
-        const changes=document.createElement('div'); changes.className='audit-changes';
-        for(const [field,label] of Object.entries(labels)) { const before=item.antes?.[field] ?? '', after=item.depois?.[field] ?? ''; if (String(before)===String(after)) continue; const line=document.createElement('p'); const name=document.createElement('strong'); name.textContent=label+': '; const text=document.createElement('span'); text.textContent=item.acao==='INSERT' ? (after||'—') : item.acao==='DELETE' ? (before||'—') : (before||'—')+' → '+(after||'—'); line.append(name,text); changes.append(line); }
-        if(changes.children.length) article.append(changes); $('auditList').append(article);
-      }
-      auditOffset += page.length; $('auditMore').hidden = entries.length <= 50; $('auditStatus').textContent = auditOffset ? '' : 'Nenhuma alteração registrada ainda.';
-    } catch (_) { $('auditStatus').textContent = 'Não foi possível carregar o histórico. Verifique a atualização do banco e a conexão.'; }
-  }
-  $('auditButton').addEventListener('click', () => { $('auditDialog').showModal(); fetchAudit(true); });
-  $('auditClose').addEventListener('click', () => $('auditDialog').close()); $('auditDone').addEventListener('click', () => $('auditDialog').close()); $('auditMore').addEventListener('click', () => fetchAudit());
   $('exportButton').addEventListener('click', async () => {
     const button = $('exportButton'); button.disabled = true; message('Preparando o arquivo...');
     try {
@@ -143,7 +121,7 @@
     } catch (e) { message('Não foi possível gerar o arquivo. Confira a conexão e tente novamente.', true); }
     finally { button.disabled = false; }
   });
-  $('newButton').addEventListener('click',()=>open(null)); $('closeEditor').addEventListener('click',()=>$('editor').close()); $('cancelEditor').addEventListener('click',()=>$('editor').close()); $('adminSearch').addEventListener('input',render); $('adminUnitFilter').addEventListener('change',render); document.querySelectorAll('[data-admin-view]').forEach(button => button.addEventListener('click', () => { adminView = button.dataset.adminView; document.querySelectorAll('[data-admin-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); render(); })); $('logout').addEventListener('click',async()=>{ const old=token; clearSession(); try { await request('/auth/v1/logout',{method:'POST'},old); } catch(_) {} rows=[]; $('dashboard').hidden=true; $('logout').hidden=true; $('auditButton').hidden=true; $('loginPanel').hidden=false; message('Sessão encerrada.'); });
+  $('newButton').addEventListener('click',()=>open(null)); $('closeEditor').addEventListener('click',()=>$('editor').close()); $('cancelEditor').addEventListener('click',()=>$('editor').close()); $('adminSearch').addEventListener('input',render); $('adminUnitFilter').addEventListener('change',render); document.querySelectorAll('[data-admin-view]').forEach(button => button.addEventListener('click', () => { adminView = button.dataset.adminView; document.querySelectorAll('[data-admin-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); render(); })); $('logout').addEventListener('click',async()=>{ const old=token; clearSession(); try { await request('/auth/v1/logout',{method:'POST'},old); } catch(_) {} rows=[]; $('dashboard').hidden=true; $('logout').hidden=true; $('loginPanel').hidden=false; message('Sessão encerrada.'); });
   async function restoreSession() {
     let stored; try { stored = JSON.parse(sessionStorage.getItem(sessionKey) || 'null'); } catch (_) { stored = null; }
     if (!stored || typeof stored.accessToken !== 'string' || typeof stored.userId !== 'string' || !Number.isFinite(stored.expiresAt) || !Number.isFinite(stored.lastActive) || Date.now() >= stored.expiresAt || Date.now() - stored.lastActive >= idleLimit) { clearSession(); $('loginPanel').hidden = false; return; }
