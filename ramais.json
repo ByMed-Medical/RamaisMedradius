@@ -4,7 +4,6 @@
     "setor": "ALMOXARIFADO",
     "subsetor": "CENTRAL",
     "ramal": "129",
-    "Workstation": "172.18.3.123",
     "colaborador": ""
   },
   {
@@ -12,7 +11,6 @@
     "setor": "ALMOXARIFADO",
     "subsetor": "OBRAS/PATRIMÔNIO",
     "ramal": "128",
-    "Workstation": "172.18.3.8",
     "colaborador": ""
   },
   {
@@ -20,7 +18,6 @@
     "setor": "AUTORIZAÇÃO",
     "subsetor": "R1/R2",
     "ramal": "103",
-    "Workstation": "172.18.2.100",
     "colaborador": ""
   },
   {
@@ -28,7 +25,6 @@
     "setor": "AUTORIZAÇÃO",
     "subsetor": "RM/CT",
     "ramal": "102",
-    "Workstation": "SOFTPHONE",
     "colaborador": ""
   },
   {
@@ -36,7 +32,6 @@
     "setor": "CAF",
     "subsetor": "1",
     "ramal": "111",
-    "Workstation": "172.18.3.20",
     "colaborador": ""
   },
   {
@@ -44,7 +39,6 @@
     "setor": "CAF",
     "subsetor": "2",
     "ramal": "122",
-    "Workstation": "172.18.0.214",
     "colaborador": ""
   },
   {
@@ -52,7 +46,6 @@
     "setor": "CALLCENTER",
     "subsetor": "COORDENADOR",
     "ramal": "104",
-    "Workstation": "172.18.2.22",
     "colaborador": "CLAUDENICE"
   },
   {
@@ -60,7 +53,6 @@
     "setor": "CALLCENTER",
     "subsetor": "2",
     "ramal": "105",
-    "Workstation": "172.18.0.127",
     "colaborador": ""
   },
   {
@@ -68,7 +60,6 @@
     "setor": "CALLCENTER",
     "subsetor": "LIDER",
     "ramal": "106",
-    "Workstation": "172.18.3.70",
     "colaborador": "ALISSON"
   },
   {
@@ -76,7 +67,6 @@
     "setor": "CALLCENTER MANGABEIRAS",
     "subsetor": "LIDER",
     "ramal": "610",
-    "Workstation": "172.18.13.104",
     "colaborador": "BEATRIZ HEIDY"
   },
   {
@@ -84,7 +74,6 @@
     "setor": "COMPRAS",
     "subsetor": "1",
     "ramal": "168",
-    "Workstation": "172.18.2.138",
     "colaborador": ""
   },
   {
@@ -92,7 +81,6 @@
     "setor": "COMPRAS",
     "subsetor": "2",
     "ramal": "169",
-    "Workstation": "172.18.2.62",
     "colaborador": ""
   },
   {
@@ -100,7 +88,6 @@
     "setor": "CONTROLADORIA",
     "subsetor": "CONTROLADORIA",
     "ramal": "173",
-    "Workstation": "172.18.3.97",
     "colaborador": ""
   },
   {
@@ -108,7 +95,6 @@
     "setor": "CONTROLADORIA",
     "subsetor": "CUSTOS",
     "ramal": "186",
-    "Workstation": "172.18.",
     "colaborador": "PATRICIA"
   },
   {
@@ -116,7 +102,6 @@
     "setor": "CONTROLADORIA",
     "subsetor": "REPASSE MÉDICO",
     "ramal": "194",
-    "Workstation": "MONIQUE",
     "colaborador": "NAIANE / JANE"
   },
   {
@@ -124,7 +109,6 @@
     "setor": "CONTROLADORIA",
     "subsetor": "RECURSOS DE GLOSA",
     "ramal": "277",
-    "Workstation": "172.18.2.156",
     "colaborador": "GISELY / PRISCILA"
   },
   {
@@ -132,7 +116,6 @@
     "setor": "CONTROLADORIA COORDENADOR",
     "subsetor": "REPASSE MÉDICO",
     "ramal": "270",
-    "Workstation": "172.18.3.218",
     "colaborador": "MONIQUE"
   },
   {
@@ -140,7 +123,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "COMPRAS",
     "ramal": "170",
-    "Workstation": "172.18.3.150",
     "colaborador": ""
   },
   {
@@ -148,7 +130,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "ENFERMAGEM CLINICA",
     "ramal": "119",
-    "Workstation": "172.18.3.34",
     "colaborador": ""
   },
   {
@@ -156,7 +137,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "FINANCEIRO",
     "ramal": "172",
-    "Workstation": "172.18.2.172",
     "colaborador": ""
   },
   {
@@ -164,7 +144,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "RECEPÇÃO 01",
     "ramal": "180",
-    "Workstation": "172.18.2.82",
     "colaborador": ""
   },
   {
@@ -172,7 +151,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "RH",
     "ramal": "174",
-    "Workstation": "172.18.3.5",
     "colaborador": ""
   },
   {
@@ -180,7 +158,6 @@
     "setor": "DP",
     "subsetor": "DP",
     "ramal": "146",
-    "Workstation": "172.18.2.148",
     "colaborador": ""
   },
   {
@@ -188,7 +165,6 @@
     "setor": "ENFERMEIRA (CME)",
     "subsetor": "ENFERMEIRA (CME)",
     "ramal": "126",
-    "Workstation": "172.18.3.130",
     "colaborador": ""
   },
   {
@@ -196,7 +172,6 @@
     "setor": "PACS",
     "subsetor": "COORDENADORA",
     "ramal": "262",
-    "Workstation": "...",
     "colaborador": "DANIELE MOURA"
   },
   {
@@ -204,7 +179,6 @@
     "setor": "PACS",
     "subsetor": "PACS/.../...",
     "ramal": "120",
-    "Workstation": ".../.../...",
     "colaborador": "FRANCIELE/PRISCILA/LIZANDRA"
   },
   {
@@ -212,7 +186,6 @@
     "setor": "LAUDO E ENTREGA DE EXAMES",
     "subsetor": "ENTREGA DE EXAMES/ENTREGA DE EXAMES",
     "ramal": "118",
-    "Workstation": "ETREGA04/ENTREGA02",
     "colaborador": "GIZELI/JOSILENE"
   },
   {
@@ -220,7 +193,6 @@
     "setor": "LAUDO E ENTREGA DE EXAMES",
     "subsetor": "ENTREGA DE EXAMES/ENTREGA DE EXAMES",
     "ramal": "260",
-    "Workstation": "ETREGA03/ENTREGA01",
     "colaborador": "FRANCILEA/GLEICIANE"
   },
   {
@@ -228,7 +200,6 @@
     "setor": "LAUDO E ENTREGA DE EXAMES",
     "subsetor": "DIGITAÇÃO/DIGITAÇÃO/DIGITAÇÃO",
     "ramal": "116",
-    "Workstation": "SALA01LAUDO05/SALA01LAUDO06/SALA01LAUDO07",
     "colaborador": "JU/LIVIA/NATHALIA"
   },
   {
@@ -236,7 +207,6 @@
     "setor": "LAUDO E ENTREGA DE EXAMES",
     "subsetor": "COORDENADORA/MONTAGEM/MONTAGEM/MONTAGEM",
     "ramal": "117",
-    "Workstation": "COORD01/SALA01LAUDO02/SALA01LAUDO04/SALA01LAUDO03",
     "colaborador": "OLIVIA/CLARA/HELLOYSE/MARCIA BARROS"
   },
   {
@@ -244,7 +214,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "COORDENAÇÃO",
     "ramal": "140",
-    "Workstation": "...",
     "colaborador": "HELENA"
   },
   {
@@ -252,7 +221,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "INTERNAÇÃO",
     "ramal": "101",
-    "Workstation": ".../...",
     "colaborador": "ROSE/MARCELA"
   },
   {
@@ -260,7 +228,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "DIAGNÓSTICO / QUIMEO TERAPIA",
     "ramal": "141",
-    "Workstation": ".../...",
     "colaborador": "JACILENE/PAULA"
   },
   {
@@ -268,7 +235,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "DIAGNÓSTICO",
     "ramal": "142",
-    "Workstation": ".../...",
     "colaborador": "HAMINE/ANGELICA"
   },
   {
@@ -276,7 +242,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "PRONTO SOCORRO / DIAGNÓSTICO",
     "ramal": "143",
-    "Workstation": ".../...",
     "colaborador": "DANIELE/LAIS MILENA"
   },
   {
@@ -284,7 +249,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "DIAGNÓSTICO",
     "ramal": "144",
-    "Workstation": ".../...",
     "colaborador": "dEBORA/KARINA"
   },
   {
@@ -292,7 +256,6 @@
     "setor": "FATURAMENTO",
     "subsetor": "INTERNAÇÃO",
     "ramal": "276",
-    "Workstation": "...",
     "colaborador": "HELOISE"
   },
   {
@@ -300,7 +263,6 @@
     "setor": "FINANCEIRO",
     "subsetor": "1",
     "ramal": "171",
-    "Workstation": "172.18.2.142",
     "colaborador": ""
   },
   {
@@ -308,7 +270,6 @@
     "setor": "GERÊNCIA",
     "subsetor": "GERÊNCIA",
     "ramal": "125",
-    "Workstation": "172.18.3.68",
     "colaborador": ""
   },
   {
@@ -316,7 +277,6 @@
     "setor": "JURIDICO",
     "subsetor": "JURIDICO",
     "ramal": "124",
-    "Workstation": "172.18.2.122",
     "colaborador": ""
   },
   {
@@ -324,7 +284,6 @@
     "setor": "MANUTENÇÃO",
     "subsetor": "MANUTENÇÃO",
     "ramal": "127",
-    "Workstation": "172.18.3.7",
     "colaborador": ""
   },
   {
@@ -332,7 +291,6 @@
     "setor": "MARKETING",
     "subsetor": "MARKETING",
     "ramal": "179",
-    "Workstation": "172.18.0.191",
     "colaborador": ""
   },
   {
@@ -340,7 +298,6 @@
     "setor": "MONITORAMENTO",
     "subsetor": "MONITORAMENTO",
     "ramal": "210",
-    "Workstation": "172.18.3.51",
     "colaborador": ""
   },
   {
@@ -348,7 +305,6 @@
     "setor": "PRÉ-ATENDIMENTO",
     "subsetor": "PRÉ-ATENDIMENTO",
     "ramal": "161",
-    "Workstation": "172.18.3.162",
     "colaborador": "JUNIOR"
   },
   {
@@ -356,7 +312,6 @@
     "setor": "QUALIDADE",
     "subsetor": "COORDENADORA OPERACIONAL / VITORIA BARROS / ANALISTA DE QUALIDADE / ANALISTA DE QUALIDADE / NEP / ASSIST. ADIMINISTRATIVO",
     "ramal": "243",
-    "Workstation": "QUALIDADE1 / QUALIDADE2 / QUALIDADE3 / QUALIDADE4 / QUALIDADE5",
     "colaborador": "ROBERTA ABREU / SUPERVISORA / FERNANDA BARROS / JAMILLY VICTORIA / ROBERTA SOLANO / YASMIM BRANDÃO"
   },
   {
@@ -364,7 +319,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "COLPOSCOPIA / HOLTER",
     "ramal": "123",
-    "Workstation": "RECPCOLPOSCOPIA / R4MAPA",
     "colaborador": "SHIRLEI / ALINE"
   },
   {
@@ -372,7 +326,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "ULTRASSOM",
     "ramal": "115",
-    "Workstation": "172.18.2.68",
     "colaborador": ""
   },
   {
@@ -380,7 +333,6 @@
     "setor": "RECEPÇÃO 1",
     "subsetor": "GUICHÊ 01",
     "ramal": "181",
-    "Workstation": "172.18.3.200",
     "colaborador": ""
   },
   {
@@ -388,7 +340,6 @@
     "setor": "RECEPÇÃO 1",
     "subsetor": "GUICHÊ 02",
     "ramal": "182",
-    "Workstation": "172.18.3.10",
     "colaborador": ""
   },
   {
@@ -396,7 +347,6 @@
     "setor": "RECEPÇÃO 1",
     "subsetor": "GUICHÊ 03",
     "ramal": "183",
-    "Workstation": "172.18.3.11",
     "colaborador": ""
   },
   {
@@ -404,7 +354,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "COORDENAÇÃO",
     "ramal": "158",
-    "Workstation": "172.18.0.58",
     "colaborador": "GLAUCIA"
   },
   {
@@ -412,7 +361,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 01",
     "ramal": "151",
-    "Workstation": "172.18.2.144",
     "colaborador": "NAYANE"
   },
   {
@@ -420,7 +368,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 02",
     "ramal": "152",
-    "Workstation": "172.18.0.224",
     "colaborador": "JULIANA / SINTIA"
   },
   {
@@ -428,7 +375,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 03",
     "ramal": "153",
-    "Workstation": "172.18.0.207",
     "colaborador": "ARIANA"
   },
   {
@@ -436,7 +382,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 04",
     "ramal": "154",
-    "Workstation": "172.18.3.22",
     "colaborador": "JOICE"
   },
   {
@@ -444,7 +389,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 05",
     "ramal": "155",
-    "Workstation": "172.18.3.2",
     "colaborador": "ALINE"
   },
   {
@@ -452,7 +396,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 06",
     "ramal": "156",
-    "Workstation": "172.18.2.136",
     "colaborador": "LAYANE"
   },
   {
@@ -460,7 +403,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 07",
     "ramal": "157",
-    "Workstation": "172.18.2.137",
     "colaborador": ""
   },
   {
@@ -468,7 +410,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 09",
     "ramal": "159",
-    "Workstation": "172.18.2.134",
     "colaborador": "ISABELE"
   },
   {
@@ -476,7 +417,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "GUICHÊ 10",
     "ramal": "160",
-    "Workstation": "172.18.2.98",
     "colaborador": "ALDIJANIA"
   },
   {
@@ -484,7 +424,6 @@
     "setor": "RECEPÇÃO 3",
     "subsetor": "SUPERVISORA",
     "ramal": "164",
-    "Workstation": "R3COORD",
     "colaborador": "GISSELY EDUARDA PIMENTEL DE ALMEIDA SILVA"
   },
   {
@@ -492,7 +431,6 @@
     "setor": "RECEPÇÃO 3",
     "subsetor": "GUICHÊ 02",
     "ramal": "165",
-    "Workstation": "172.18.0.228",
     "colaborador": "LAINE STEFANIE DE OLIVEIRA MAZZIOTTI"
   },
   {
@@ -500,7 +438,6 @@
     "setor": "RECEPÇÃO 3",
     "subsetor": "GUICHÊ 03",
     "ramal": "166",
-    "Workstation": "172.18.2.102",
     "colaborador": "YZABELLY VICKTÓRIA DE LEMOS COELHO"
   },
   {
@@ -508,7 +445,6 @@
     "setor": "RECEPÇÃO 3",
     "subsetor": "GUICHÊ 04",
     "ramal": "167",
-    "Workstation": "172.18.2.161",
     "colaborador": ""
   },
   {
@@ -516,7 +452,6 @@
     "setor": "RECEPÇÃO 4",
     "subsetor": "GUICHÊ 01",
     "ramal": "131",
-    "Workstation": "172.18.0.41",
     "colaborador": "TATIANA"
   },
   {
@@ -524,7 +459,6 @@
     "setor": "RECEPÇÃO 4",
     "subsetor": "GUICHÊ 02",
     "ramal": "132",
-    "Workstation": "172.18.2.124",
     "colaborador": "JULINA"
   },
   {
@@ -532,7 +466,6 @@
     "setor": "RECEPÇÃO 4",
     "subsetor": "GUICHÊ 03",
     "ramal": "133",
-    "Workstation": "172.18.2.125",
     "colaborador": "MILENA"
   },
   {
@@ -540,7 +473,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "LABORATÓRIO",
     "ramal": "162",
-    "Workstation": "172.18.2.152",
     "colaborador": ""
   },
   {
@@ -548,7 +480,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "LABORATÓRIO",
     "ramal": "121",
-    "Workstation": "172.18.3.66",
     "colaborador": ""
   },
   {
@@ -556,7 +487,6 @@
     "setor": "RECEPÇÃO 2",
     "subsetor": "LABORATÓRIO",
     "ramal": "163",
-    "Workstation": "172.18.2.133",
     "colaborador": ""
   },
   {
@@ -564,7 +494,6 @@
     "setor": "RH",
     "subsetor": "RH",
     "ramal": "145",
-    "Workstation": "172.18.3.4",
     "colaborador": ""
   },
   {
@@ -572,7 +501,6 @@
     "setor": "SALA EXAME",
     "subsetor": "ECOCARDIOGRAMA",
     "ramal": "134",
-    "Workstation": "172.18.3.106",
     "colaborador": "KELINE"
   },
   {
@@ -580,7 +508,6 @@
     "setor": "SALA EXAME",
     "subsetor": "ELETROCARDIOGRAMA",
     "ramal": "136",
-    "Workstation": "172.18.2.128",
     "colaborador": "ELIZIANE"
   },
   {
@@ -588,7 +515,6 @@
     "setor": "SALA EXAME",
     "subsetor": "ESPIROMETRIA",
     "ramal": "135",
-    "Workstation": "172.18.1.211",
     "colaborador": "BRENDA"
   },
   {
@@ -596,7 +522,6 @@
     "setor": "SALA EXAME",
     "subsetor": "MEDICINA NUCLEAR",
     "ramal": "185",
-    "Workstation": "172.18.3.13",
     "colaborador": ""
   },
   {
@@ -604,7 +529,6 @@
     "setor": "SALA EXAME",
     "subsetor": "PREPARO ENDOSCOPIA",
     "ramal": "138",
-    "Workstation": "172.18.2.131",
     "colaborador": ""
   },
   {
@@ -612,7 +536,6 @@
     "setor": "SALA EXAME",
     "subsetor": "PREPARO TOMOGRAFIA",
     "ramal": "176",
-    "Workstation": "172.18.3.6",
     "colaborador": ""
   },
   {
@@ -620,7 +543,6 @@
     "setor": "SALA EXAME",
     "subsetor": "RAIOS-X",
     "ramal": "130",
-    "Workstation": "172.18.3.12",
     "colaborador": ""
   },
   {
@@ -628,7 +550,6 @@
     "setor": "SALA EXAME",
     "subsetor": "RESSONÂNCIA",
     "ramal": "175",
-    "Workstation": "172.18.2.207",
     "colaborador": ""
   },
   {
@@ -636,7 +557,6 @@
     "setor": "SALA EXAME",
     "subsetor": "TESTE ERGOMETRICO",
     "ramal": "137",
-    "Workstation": "172.18.2.129",
     "colaborador": ""
   },
   {
@@ -644,7 +564,6 @@
     "setor": "SEGURANÇA DO TRABALHO",
     "subsetor": "SEGURANÇA DO TRABALHO",
     "ramal": "139",
-    "Workstation": "172.18.2.135",
     "colaborador": ""
   },
   {
@@ -652,7 +571,6 @@
     "setor": "SETOR ARQUIVO",
     "subsetor": "SUPERVISORA/SETOR ARQUIVO/SETOR ARQUIVO",
     "ramal": "177",
-    "Workstation": "ARQUIVO03/ARQUIVO01/ARQUIVO06",
     "colaborador": "ANASTACIA/VINICIUS/DANIEL"
   },
   {
@@ -660,7 +578,6 @@
     "setor": "TI",
     "subsetor": "ANALISTA DE REDE/ANALISTA DE SEGURANÇA/SUPERVISOR/GERENTE",
     "ramal": "150",
-    "Workstation": "TISUPORTE02/.../.../",
     "colaborador": "JORGE LUIS/JOAO LIMA/DIEGO FIDELIS/CARLOS HENRIQUE"
   },
   {
@@ -668,7 +585,6 @@
     "setor": "TI",
     "subsetor": "ASSITENTE TECNICO/ASSITENTE TECNICO/APRENDIZ/ASSITENTE TECNICO",
     "ramal": "149",
-    "Workstation": "TISUPORTE07/172.18.2.20/172.18.0.236/TISUPORTE06/...",
     "colaborador": "BYRON/ALOISIO LAURO/JOÃO FARIAS/RUDSON LIMA"
   },
   {
@@ -676,7 +592,6 @@
     "setor": "TI",
     "subsetor": "SMART",
     "ramal": "148",
-    "Workstation": "TISMART01/TISMART03/TISMART05/172.18.2.33/...",
     "colaborador": "THIAGO CARNAUBA/IURI ROLIN/ADRIANO MARQUE/JACKSON SILVA/JOHNATHA"
   },
   {
@@ -684,7 +599,6 @@
     "setor": "ATENDENTE MÉDICOS",
     "subsetor": "ATENDENTE DR. RAPHAEL",
     "ramal": "189",
-    "Workstation": "172.18.3.16",
     "colaborador": ""
   },
   {
@@ -692,7 +606,6 @@
     "setor": "ATENDENTE MÉDICOS",
     "subsetor": "ATENDENTE DR. YVES",
     "ramal": "157",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -700,7 +613,6 @@
     "setor": "ATENDENTE MÉDICOS",
     "subsetor": "ATENDENTE MÉDICOS",
     "ramal": "190",
-    "Workstation": "172.18.2.121",
     "colaborador": ""
   },
   {
@@ -708,7 +620,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "COORDENAÇÃO",
     "ramal": "200",
-    "Workstation": "172.18.2.139",
     "colaborador": ""
   },
   {
@@ -716,7 +627,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "1",
     "ramal": "187",
-    "Workstation": "172.18.2.88",
     "colaborador": ""
   },
   {
@@ -724,7 +634,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "2",
     "ramal": "188",
-    "Workstation": "172.18.3.15",
     "colaborador": ""
   },
   {
@@ -732,7 +641,6 @@
     "setor": "SALA",
     "subsetor": "SALA 1",
     "ramal": "191",
-    "Workstation": "172.18.0.66",
     "colaborador": ""
   },
   {
@@ -740,7 +648,6 @@
     "setor": "SALA",
     "subsetor": "SALA 2",
     "ramal": "192",
-    "Workstation": "172.18.2.20",
     "colaborador": ""
   },
   {
@@ -748,7 +655,6 @@
     "setor": "SALA",
     "subsetor": "SALA 3",
     "ramal": "193",
-    "Workstation": "172.18.3.58",
     "colaborador": ""
   },
   {
@@ -756,7 +662,6 @@
     "setor": "SALA",
     "subsetor": "SALA 4",
     "ramal": "194",
-    "Workstation": "172.18.3.59",
     "colaborador": ""
   },
   {
@@ -764,7 +669,6 @@
     "setor": "SALA",
     "subsetor": "SALA 5",
     "ramal": "195",
-    "Workstation": "172.18.2.140",
     "colaborador": ""
   },
   {
@@ -772,7 +676,6 @@
     "setor": "SALA",
     "subsetor": "SALA 6",
     "ramal": "196",
-    "Workstation": "172.18.3.60",
     "colaborador": ""
   },
   {
@@ -780,7 +683,6 @@
     "setor": "SALA",
     "subsetor": "SALA 7",
     "ramal": "197",
-    "Workstation": "172.18.3.57",
     "colaborador": ""
   },
   {
@@ -788,7 +690,6 @@
     "setor": "SALA",
     "subsetor": "SALA 8",
     "ramal": "198",
-    "Workstation": "172.18.3.61",
     "colaborador": ""
   },
   {
@@ -796,7 +697,6 @@
     "setor": "SALA",
     "subsetor": "SALA 9",
     "ramal": "199",
-    "Workstation": "172.18.3.62",
     "colaborador": ""
   },
   {
@@ -804,7 +704,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "1",
     "ramal": "107",
-    "Workstation": "172.18.0.193",
     "colaborador": ""
   },
   {
@@ -812,7 +711,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "2",
     "ramal": "108",
-    "Workstation": "172.18.3.17",
     "colaborador": ""
   },
   {
@@ -820,7 +718,6 @@
     "setor": "SALA",
     "subsetor": "SALA 1",
     "ramal": "109",
-    "Workstation": "172.18.3.18",
     "colaborador": ""
   },
   {
@@ -828,7 +725,6 @@
     "setor": "SALA",
     "subsetor": "SALA 2",
     "ramal": "110",
-    "Workstation": "172.18.3.19",
     "colaborador": ""
   },
   {
@@ -836,7 +732,6 @@
     "setor": "SALA",
     "subsetor": "SALA 4",
     "ramal": "113",
-    "Workstation": "172.18.3.23",
     "colaborador": ""
   },
   {
@@ -844,7 +739,6 @@
     "setor": "SALA",
     "subsetor": "SALA 5",
     "ramal": "112",
-    "Workstation": "172.18.3.21",
     "colaborador": ""
   },
   {
@@ -852,7 +746,6 @@
     "setor": "SALA",
     "subsetor": "SALA 6",
     "ramal": "114",
-    "Workstation": "172.18.2.63",
     "colaborador": ""
   },
   {
@@ -860,7 +753,6 @@
     "setor": "AGENDAMENTO CIRURGIA",
     "subsetor": "AGENDAMENTO CIRURGIA",
     "ramal": "228",
-    "Workstation": "172.18.3.24",
     "colaborador": ""
   },
   {
@@ -868,7 +760,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "POSTO DE ENFERMAGEM",
     "ramal": "225",
-    "Workstation": "172.18.3.42",
     "colaborador": ""
   },
   {
@@ -876,7 +767,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 1",
     "ramal": "213",
-    "Workstation": "172.18.2.218",
     "colaborador": "PACIENTE"
   },
   {
@@ -884,7 +774,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 2",
     "ramal": "214",
-    "Workstation": "",
     "colaborador": "PACIENTE"
   },
   {
@@ -892,7 +781,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 3",
     "ramal": "215",
-    "Workstation": "172.18.2.217",
     "colaborador": "PACIENTE"
   },
   {
@@ -900,7 +788,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 4",
     "ramal": "216",
-    "Workstation": "172.18.2.219",
     "colaborador": "PACIENTE"
   },
   {
@@ -908,7 +795,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 5",
     "ramal": "217",
-    "Workstation": "172.18.2.220",
     "colaborador": "PACIENTE"
   },
   {
@@ -916,7 +802,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 6",
     "ramal": "218",
-    "Workstation": "172.18.3.24",
     "colaborador": "PACIENTE"
   },
   {
@@ -924,7 +809,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 7",
     "ramal": "219",
-    "Workstation": "172.18.2.222",
     "colaborador": "PACIENTE"
   },
   {
@@ -932,7 +816,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 8",
     "ramal": "220",
-    "Workstation": "172.18.2.223",
     "colaborador": "PACIENTE"
   },
   {
@@ -940,7 +823,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 9",
     "ramal": "221",
-    "Workstation": "172.18.2.224",
     "colaborador": "PACIENTE"
   },
   {
@@ -948,7 +830,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 10",
     "ramal": "222",
-    "Workstation": "172.18.2.226",
     "colaborador": "PACIENTE"
   },
   {
@@ -956,7 +837,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 11",
     "ramal": "223",
-    "Workstation": "172.18.3.55",
     "colaborador": "PACIENTE"
   },
   {
@@ -964,7 +844,6 @@
     "setor": "APARTAMENTO",
     "subsetor": "QUARTO 12",
     "ramal": "224",
-    "Workstation": "172.18.2.145",
     "colaborador": "PACIENTE"
   },
   {
@@ -972,7 +851,6 @@
     "setor": "ATENDENTE MÉDICOS",
     "subsetor": "ATENDENTE DR. YVES",
     "ramal": "157",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -980,7 +858,6 @@
     "setor": "AUDITORIA",
     "subsetor": "INTERNA",
     "ramal": "245",
-    "Workstation": "172.18.2.116",
     "colaborador": "Danilo"
   },
   {
@@ -988,7 +865,6 @@
     "setor": "AUTORIZAÇÃO",
     "subsetor": "INTERNAÇÃO 1",
     "ramal": "229",
-    "Workstation": "172.18.3.25",
     "colaborador": "VIVI"
   },
   {
@@ -996,7 +872,6 @@
     "setor": "AUTORIZAÇÃO",
     "subsetor": "INTERNAÇÃO 3",
     "ramal": "271",
-    "Workstation": "172.18.3.83",
     "colaborador": ""
   },
   {
@@ -1004,7 +879,6 @@
     "setor": "AUTORIZAÇÃO",
     "subsetor": "PRÉ FATURAMENTO",
     "ramal": "279",
-    "Workstation": "172.18.2.177",
     "colaborador": ""
   },
   {
@@ -1012,7 +886,6 @@
     "setor": "AUT. QUIMIO",
     "subsetor": "-",
     "ramal": "147",
-    "Workstation": "-",
     "colaborador": "-"
   },
   {
@@ -1020,7 +893,6 @@
     "setor": "RECEP. INFUSÃO, AUT. QUIMIO",
     "subsetor": "SUPERVISORA",
     "ramal": "227",
-    "Workstation": "172.18.2.114",
     "colaborador": "LARISSE"
   },
   {
@@ -1028,7 +900,6 @@
     "setor": "CCIH",
     "subsetor": "1",
     "ramal": "259",
-    "Workstation": "172.18.2.218",
     "colaborador": ""
   },
   {
@@ -1036,7 +907,6 @@
     "setor": "CENTRO CIRÚRGICO",
     "subsetor": "ARSENAL",
     "ramal": "249",
-    "Workstation": "172.18.3.20",
     "colaborador": ""
   },
   {
@@ -1044,7 +914,6 @@
     "setor": "CENTRO CIRÚRGICO",
     "subsetor": "ESTAR MÉDICO",
     "ramal": "252",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1052,7 +921,6 @@
     "setor": "CENTRO CIRÚRGICO",
     "subsetor": "PARADA CARDIACA (NÃO LIGAR)",
     "ramal": "249",
-    "Workstation": "172.18.3.20",
     "colaborador": ""
   },
   {
@@ -1060,7 +928,6 @@
     "setor": "RECEP. CENTRO DE INFUSÃO",
     "subsetor": "RECEPÇÃO",
     "ramal": "255",
-    "Workstation": "172.18.2.209",
     "colaborador": "BEATRIZ"
   },
   {
@@ -1068,7 +935,6 @@
     "setor": "CME",
     "subsetor": "CME",
     "ramal": "265",
-    "Workstation": "172.18.3.3",
     "colaborador": ""
   },
   {
@@ -1076,7 +942,6 @@
     "setor": "CONSULT 01",
     "subsetor": "SALA DE ATENDIMENTO",
     "ramal": "273",
-    "Workstation": "172.18.3.231",
     "colaborador": ""
   },
   {
@@ -1084,7 +949,6 @@
     "setor": "CONSULTÓRIO",
     "subsetor": "QUIMIOTERAPIA",
     "ramal": "275",
-    "Workstation": "172.18.3.233",
     "colaborador": ""
   },
   {
@@ -1092,7 +956,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "ENFERMAGEM",
     "ramal": "248",
-    "Workstation": "172.18.2.113",
     "colaborador": ""
   },
   {
@@ -1100,7 +963,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "FARMÁCIA ONCOLOGIA",
     "ramal": "246",
-    "Workstation": "172.18.3.53",
     "colaborador": ""
   },
   {
@@ -1108,7 +970,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "FINANCEIRO",
     "ramal": "268",
-    "Workstation": "172.18.3.203",
     "colaborador": ""
   },
   {
@@ -1116,7 +977,6 @@
     "setor": "COORDENAÇÃO",
     "subsetor": "MÉDICA",
     "ramal": "267",
-    "Workstation": "172.18.3.184",
     "colaborador": ""
   },
   {
@@ -1124,7 +984,6 @@
     "setor": "PRONTO ATENDIMENTO",
     "subsetor": "SALA DE MEDICAÇÃO",
     "ramal": "234",
-    "Workstation": "172.18.3.27",
     "colaborador": ""
   },
   {
@@ -1132,7 +991,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "POSTO DE ENFERMAGEM",
     "ramal": "212",
-    "Workstation": "172.18.3.41",
     "colaborador": ""
   },
   {
@@ -1140,7 +998,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 1",
     "ramal": "201",
-    "Workstation": "172.18.3.40",
     "colaborador": "PACIENTE"
   },
   {
@@ -1148,7 +1005,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 2",
     "ramal": "202",
-    "Workstation": "172.18.3.43",
     "colaborador": "PACIENTE"
   },
   {
@@ -1156,7 +1012,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 3",
     "ramal": "203",
-    "Workstation": "172.18.3.44",
     "colaborador": "PACIENTE"
   },
   {
@@ -1164,7 +1019,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 4",
     "ramal": "204",
-    "Workstation": "172.18.3.45",
     "colaborador": "PACIENTE"
   },
   {
@@ -1172,7 +1026,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 5",
     "ramal": "205",
-    "Workstation": "172.18.3.46",
     "colaborador": "PACIENTE"
   },
   {
@@ -1180,7 +1033,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 6",
     "ramal": "206",
-    "Workstation": "172.18.3.47",
     "colaborador": "PACIENTE"
   },
   {
@@ -1188,7 +1040,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 7",
     "ramal": "207",
-    "Workstation": "172.18.3.48",
     "colaborador": "PACIENTE"
   },
   {
@@ -1196,7 +1047,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 8",
     "ramal": "208",
-    "Workstation": "172.18.3.49",
     "colaborador": "PACIENTE"
   },
   {
@@ -1204,7 +1054,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 9",
     "ramal": "209",
-    "Workstation": "172.18.3.50",
     "colaborador": "PACIENTE"
   },
   {
@@ -1212,7 +1061,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 10",
     "ramal": "210",
-    "Workstation": "172.18.3.51",
     "colaborador": "PACIENTE"
   },
   {
@@ -1220,7 +1068,6 @@
     "setor": "ENFERMARIA",
     "subsetor": "QUARTO 11",
     "ramal": "211",
-    "Workstation": "172.18.3.52",
     "colaborador": "PACIENTE"
   },
   {
@@ -1228,7 +1075,6 @@
     "setor": "ENGENHARIA CLINICA",
     "subsetor": "ENGENHARIA CLINICA",
     "ramal": "244",
-    "Workstation": "172.18.2.225",
     "colaborador": ""
   },
   {
@@ -1236,7 +1082,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "CENTRAL",
     "ramal": "239",
-    "Workstation": "FARMACIA02 / FARMACIA03 / FARMACIA04 / FARMACIA10",
     "colaborador": "VIVIAN / LETICIA / SARA PACHECO / DEYSIELE"
   },
   {
@@ -1244,7 +1089,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "CENTRAL - COORDENAÇÃO",
     "ramal": "240",
-    "Workstation": "COORDFARMACIA",
     "colaborador": "NAJARA"
   },
   {
@@ -1252,7 +1096,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "CENTRO CIRÚRGICO",
     "ramal": "242",
-    "Workstation": "172.18.2.107",
     "colaborador": ""
   },
   {
@@ -1260,7 +1103,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "ONCOLOGIA",
     "ramal": "241",
-    "Workstation": "172.18.2.110",
     "colaborador": ""
   },
   {
@@ -1268,7 +1110,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "URGENCIA",
     "ramal": "178",
-    "Workstation": "172.18.2.124",
     "colaborador": ""
   },
   {
@@ -1276,7 +1117,6 @@
     "setor": "FARMÁCIA",
     "subsetor": "UTI",
     "ramal": "257",
-    "Workstation": "172.18.2.211",
     "colaborador": ""
   },
   {
@@ -1284,7 +1124,6 @@
     "setor": "HOTELARIA",
     "subsetor": "HOTELARIA",
     "ramal": "238",
-    "Workstation": "172.18.3.31",
     "colaborador": ""
   },
   {
@@ -1292,7 +1131,6 @@
     "setor": "NUTRIÇÃO",
     "subsetor": "ADMINISTRATIVO",
     "ramal": "250",
-    "Workstation": "172.18.2.115",
     "colaborador": ""
   },
   {
@@ -1300,7 +1138,6 @@
     "setor": "NUTRIÇÃO",
     "subsetor": "COZINHA",
     "ramal": "251",
-    "Workstation": "172.18.2.235",
     "colaborador": "SIMONE DA SILVA GUEDES"
   },
   {
@@ -1308,7 +1145,6 @@
     "setor": "OBSERVAÇÃO TOMOGRAFIA",
     "subsetor": "OBSERVAÇÃO TOMOGRAFIA",
     "ramal": "235",
-    "Workstation": "172.18.3.28",
     "colaborador": "Diego, Tomografia"
   },
   {
@@ -1316,7 +1152,6 @@
     "setor": "OPME",
     "subsetor": "OPME",
     "ramal": "247",
-    "Workstation": "172.18.2.112",
     "colaborador": ""
   },
   {
@@ -1324,7 +1159,6 @@
     "setor": "ORÇAMENTO",
     "subsetor": "ORÇAMENTO",
     "ramal": "272",
-    "Workstation": "172.18.3.158",
     "colaborador": ""
   },
   {
@@ -1332,7 +1166,6 @@
     "setor": "ORTOPEDIA",
     "subsetor": "ORTOPEDIA",
     "ramal": "274",
-    "Workstation": "172.18.3.232",
     "colaborador": ""
   },
   {
@@ -1340,7 +1173,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "ONCOLOGIA",
     "ramal": "255",
-    "Workstation": "172.18.2.209",
     "colaborador": ""
   },
   {
@@ -1348,7 +1180,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "QUIMIOTERAPIA",
     "ramal": "232",
-    "Workstation": "172.18.2.90",
     "colaborador": ""
   },
   {
@@ -1356,7 +1187,6 @@
     "setor": "RECEPÇÃO",
     "subsetor": "RADIOTERAPIA",
     "ramal": "233",
-    "Workstation": "172.18.3.217",
     "colaborador": "Raisa"
   },
   {
@@ -1364,7 +1194,6 @@
     "setor": "RECEPÇÃO INTERNAÇÃO",
     "subsetor": "1",
     "ramal": "230",
-    "Workstation": "172.18.0.152",
     "colaborador": ""
   },
   {
@@ -1372,7 +1201,6 @@
     "setor": "RECEPÇÃO INTERNAÇÃO",
     "subsetor": "2",
     "ramal": "231",
-    "Workstation": "172.18.3.26",
     "colaborador": ""
   },
   {
@@ -1380,7 +1208,6 @@
     "setor": "RECURSOS DE GLOSA",
     "subsetor": "RELAC. MÉDICO",
     "ramal": "278",
-    "Workstation": "172.18.2.158",
     "colaborador": ""
   },
   {
@@ -1388,7 +1215,6 @@
     "setor": "REPASSE MÉDICO",
     "subsetor": "REPASSE MÉDICO",
     "ramal": "270",
-    "Workstation": "172.18.3.218",
     "colaborador": ""
   },
   {
@@ -1396,7 +1222,6 @@
     "setor": "SALA COMANDO RADIOTERAPIA",
     "subsetor": "",
     "ramal": "236",
-    "Workstation": "172.18.3.29",
     "colaborador": ""
   },
   {
@@ -1404,7 +1229,6 @@
     "setor": "SALA FISICOS (PLANEJAMENTO)",
     "subsetor": "",
     "ramal": "237",
-    "Workstation": "172.18.3.30",
     "colaborador": ""
   },
   {
@@ -1412,7 +1236,6 @@
     "setor": "SEGURANÇA",
     "subsetor": "SEGURANÇA",
     "ramal": "226",
-    "Workstation": "172.18.2.232",
     "colaborador": ""
   },
   {
@@ -1420,7 +1243,6 @@
     "setor": "TI",
     "subsetor": "SMART-HOSPITAL",
     "ramal": "263",
-    "Workstation": "172.18.3.84",
     "colaborador": ""
   },
   {
@@ -1428,7 +1250,6 @@
     "setor": "UTI - POSTO DE ENFERMAGEM",
     "subsetor": "",
     "ramal": "256",
-    "Workstation": "172.18.2.210",
     "colaborador": ""
   },
   {
@@ -1436,7 +1257,6 @@
     "setor": "RECEPÇÃO 2 - 3º ANDAR",
     "subsetor": "SALA 1",
     "ramal": "601",
-    "Workstation": "",
     "colaborador": "BIANCA"
   },
   {
@@ -1444,7 +1264,6 @@
     "setor": "CONSULTORIO - 2º ANDAR",
     "subsetor": "SALA 2",
     "ramal": "602",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1452,7 +1271,6 @@
     "setor": "CONSULTORIO - 2º ANDAR",
     "subsetor": "SALA 3",
     "ramal": "603",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1460,7 +1278,6 @@
     "setor": "CONSULTORIO - 2º ANDAR",
     "subsetor": "SALA 4",
     "ramal": "604",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1468,7 +1285,6 @@
     "setor": "",
     "subsetor": "",
     "ramal": "632",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1476,7 +1292,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 03",
     "ramal": "633",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1484,7 +1299,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 04",
     "ramal": "634",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1492,7 +1306,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 05",
     "ramal": "635",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1500,7 +1313,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 06",
     "ramal": "636",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1508,7 +1320,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 07",
     "ramal": "637",
-    "Workstation": "13.119",
     "colaborador": "MÉDICO"
   },
   {
@@ -1516,7 +1327,6 @@
     "setor": "MARCACÃO - 3º ANDAR",
     "subsetor": "GUICHE 2",
     "ramal": "638",
-    "Workstation": "flmarcacao4",
     "colaborador": "MANÚ"
   },
   {
@@ -1524,7 +1334,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 09",
     "ramal": "639",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1532,7 +1341,6 @@
     "setor": "MARCACÃO - 3º ANDAR",
     "subsetor": "GUICHE 3 | GUICHE 4",
     "ramal": "640",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1540,7 +1348,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 11",
     "ramal": "641",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1548,7 +1355,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 12",
     "ramal": "643",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1556,7 +1362,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 13",
     "ramal": "642",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1564,7 +1369,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 14",
     "ramal": "653",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1572,7 +1376,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 15",
     "ramal": "644",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1580,7 +1383,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 16",
     "ramal": "645",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1588,7 +1390,6 @@
     "setor": "CONSULTORIO - 3º ANDAR",
     "subsetor": "SALA 17",
     "ramal": "646",
-    "Workstation": "",
     "colaborador": "MÉDICO"
   },
   {
@@ -1596,7 +1397,6 @@
     "setor": "RECEPÇÃO TOMO E RESSO",
     "subsetor": "",
     "ramal": "619",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1604,7 +1404,6 @@
     "setor": "FARMÁCIA SATÉLITE",
     "subsetor": "",
     "ramal": "620",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1612,7 +1411,6 @@
     "setor": "TI MANGABEIRAS",
     "subsetor": "ASSIST. DE INFORMATICA",
     "ramal": "600",
-    "Workstation": "TI1FIL",
     "colaborador": "BYRON MEDEIROS"
   },
   {
@@ -1620,7 +1418,6 @@
     "setor": "LAUDOS",
     "subsetor": "",
     "ramal": "605",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1628,7 +1425,6 @@
     "setor": "MAMOGRAFIA",
     "subsetor": "",
     "ramal": "624",
-    "Workstation": "",
     "colaborador": "MAYARA"
   },
   {
@@ -1636,7 +1432,6 @@
     "setor": "MAPA- HOLTER",
     "subsetor": "",
     "ramal": "648",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1644,7 +1439,6 @@
     "setor": "CANTINA",
     "subsetor": "CANTINA",
     "ramal": "650",
-    "Workstation": "",
     "colaborador": "KARIANA"
   },
   {
@@ -1652,7 +1446,6 @@
     "setor": "RECEPÇÃO 2 - 3º ANDAR",
     "subsetor": "GUICHE 2",
     "ramal": "651",
-    "Workstation": "",
     "colaborador": "CRIS"
   },
   {
@@ -1660,7 +1453,6 @@
     "setor": "RECEPÇÃO 2 - 3º ANDAR",
     "subsetor": "GUICHE 3",
     "ramal": "652",
-    "Workstation": "",
     "colaborador": "LILIAN"
   },
   {
@@ -1668,7 +1460,6 @@
     "setor": "PACS",
     "subsetor": "",
     "ramal": "607",
-    "Workstation": "",
     "colaborador": "KATHI / WALQUIRIA"
   },
   {
@@ -1676,7 +1467,6 @@
     "setor": "PREPARO DA RESSONANCIA",
     "subsetor": "",
     "ramal": "625",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1684,23 +1474,20 @@
     "setor": "PREPARO DA TOMO",
     "subsetor": "",
     "ramal": "609",
-    "Workstation": "",
     "colaborador": ""
   },
   {
-   "local": "MEDRADIUS MANGABEIRAS",
-   "setor": "MARCAÇÃO DE EXAME - 2º ANDAR",
-   "subsetor": "GUICHE 1 | GUICHE 2",
-   "ramal": "611",
-   "Workstation": "flreuniao01",
-   "colaborador": "Maria Luiza"
+    "local": "MEDRADIUS MANGABEIRAS",
+    "setor": "MARCAÇÃO DE EXAME - 2º ANDAR",
+    "subsetor": "GUICHE 1 | GUICHE 2",
+    "ramal": "611",
+    "colaborador": "Maria Luiza"
   },
   {
     "local": "MEDRADIUS MANGABEIRAS",
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 2",
     "ramal": "612",
-    "Workstation": "r3flg06",
     "colaborador": "Thaisa Aparecida"
   },
   {
@@ -1708,7 +1495,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 3",
     "ramal": "613",
-    "Workstation": "r3flg04",
     "colaborador": "Andreia Eliziana"
   },
   {
@@ -1716,7 +1502,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 4",
     "ramal": "614",
-    "Workstation": "",
     "colaborador": "ANA"
   },
   {
@@ -1724,7 +1509,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 5",
     "ramal": "615",
-    "Workstation": "r3flg011",
     "colaborador": "Rayane Kelly"
   },
   {
@@ -1732,7 +1516,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 6",
     "ramal": "616",
-    "Workstation": "rflg02",
     "colaborador": "Fernanda Kismylla"
   },
   {
@@ -1740,7 +1523,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 7",
     "ramal": "617",
-    "Workstation": "rflg07",
     "colaborador": "Thaina Licia"
   },
   {
@@ -1748,7 +1530,6 @@
     "setor": "RECEPÇÃO - 2º ANDAR",
     "subsetor": "GUICHE 8",
     "ramal": "618",
-    "Workstation": "rflg08",
     "colaborador": "ARIANA SILVA"
   },
   {
@@ -1756,7 +1537,6 @@
     "setor": "MARCAÇÃO 1 - 3º ANDAR",
     "subsetor": "GUICHE 1",
     "ramal": "627",
-    "Workstation": "flmacacao01",
     "colaborador": "YASMIN VITORIA"
   },
   {
@@ -1764,7 +1544,6 @@
     "setor": "RECEPÇÃO 1 - 3º ANDAR",
     "subsetor": "GUICHE 2",
     "ramal": "628",
-    "Workstation": "172.18.12.223",
     "colaborador": "RAFAELA MORAIS"
   },
   {
@@ -1772,7 +1551,6 @@
     "setor": "RECEPÇÃO 1 - 3º ANDAR",
     "subsetor": "GUICHE 3",
     "ramal": "629",
-    "Workstation": "172.18.13.11",
     "colaborador": "MAXWELLY"
   },
   {
@@ -1780,7 +1558,6 @@
     "setor": "ENTREGA DE EXAMES",
     "subsetor": "ENTREGA DE EXAMES",
     "ramal": "630",
-    "Workstation": "entregafll022",
     "colaborador": "DANIELA PEREIRA"
   },
   {
@@ -1788,7 +1565,6 @@
     "setor": "RECEPÇÃO 1 - 3º ANDAR",
     "subsetor": "GUICHE 1",
     "ramal": "631",
-    "Workstation": "",
     "colaborador": "ALISSON"
   },
   {
@@ -1796,7 +1572,6 @@
     "setor": "RECEPÇÃO 2 - 3º ANDAR",
     "subsetor": "GUICHE 3",
     "ramal": "653",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1804,7 +1579,6 @@
     "setor": "MANUTENÇÃO",
     "subsetor": "MANUTENÇÃO GERAL",
     "ramal": "621",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1812,7 +1586,6 @@
     "setor": "RECEPÇÃO TOMO E RESSO",
     "subsetor": "GUICHE 2",
     "ramal": "622",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1820,7 +1593,6 @@
     "setor": "RECEPÇÃO TOMO E RESSO",
     "subsetor": "GUICHE 3",
     "ramal": "623",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1828,7 +1600,6 @@
     "setor": "RESSONANCIA",
     "subsetor": "",
     "ramal": "626",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1836,7 +1607,6 @@
     "setor": "SALA ECOCARDIOGRAMA",
     "subsetor": "",
     "ramal": "647",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1844,7 +1614,6 @@
     "setor": "SALA RAIO X",
     "subsetor": "",
     "ramal": "654",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1852,7 +1621,6 @@
     "setor": "FATURAMENTO MANGABEIRAS",
     "subsetor": "",
     "ramal": "655",
-    "Workstation": "FATURAMNETO05 / FATURAMENTO10",
     "colaborador": "JACILENE / KARINE"
   },
   {
@@ -1860,7 +1628,6 @@
     "setor": "TESTE ERGOMÉTRICO | ESPIROMETRIA",
     "subsetor": "",
     "ramal": "649",
-    "Workstation": " | espirometriafilial-service",
     "colaborador": " | Kezia Lima"
   },
   {
@@ -1868,7 +1635,6 @@
     "setor": "TOMOGRAFIA",
     "subsetor": "",
     "ramal": "608",
-    "Workstation": "",
     "colaborador": ""
   },
   {
@@ -1876,7 +1642,6 @@
     "setor": "ULTRASSOM",
     "subsetor": "",
     "ramal": "606",
-    "Workstation": "",
     "colaborador": ""
   }
 ]
