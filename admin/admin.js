@@ -39,7 +39,7 @@
     const q = normalize($('adminSearch').value.trim());
     const expanded = new Set([...$('adminList').querySelectorAll('details[open]')].map(element => element.dataset.group));
     const unit = $('adminUnitFilter').value;
-    const filtered = rows.filter(r => (!unit || r.local === unit) && [r.local,r.setor,r.subsetor,r.ramal,r.colaborador].some(v => normalize(v).includes(q)));
+    const filtered = rows.filter(r => (!unit || r.local === unit) && [r.local,r.setor,r.subsetor,r.ramal,r.colaborador,workstations.get(r.id)].some(v => normalize(v).includes(q)));
     $('count').textContent = `${filtered.length} de ${rows.length} ramais`; $('adminList').replaceChildren();
     const opts = [...new Set(rows.map(r => r.local).filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR'));
     $('unitOptions').replaceChildren(...opts.map(value => { const o = document.createElement('option'); o.value = value; return o; }));
