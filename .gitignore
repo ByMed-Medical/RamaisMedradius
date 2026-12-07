@@ -1,0 +1,7 @@
+# Dados locais internos e arquivos históricos não devem ser enviados ao repositório público.
+/admin/importar-workstations-privado.sql
+/ramais.json
+/historico/
+.repo-envio/
+/admin/conferir-workstations-privado.sql
+/admin/importar-pendentes-privado.sql

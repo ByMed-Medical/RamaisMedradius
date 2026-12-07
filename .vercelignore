@@ -1,0 +1,7 @@
+# Não publicar o arquivo original ou as versões anteriores: podem conter IPs internos.
+ramais.json
+historico/
+admin/importar-workstations-privado.sql
+.repo-envio/
+admin/conferir-workstations-privado.sql
+admin/importar-pendentes-privado.sql
