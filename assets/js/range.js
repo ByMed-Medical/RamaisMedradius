@@ -12,8 +12,8 @@ window.createRamalRange = function (matchingRows, render, ready = () => true) {
       </div>
       <fieldset class="range-order">
         <legend>Ordem dos ramais</legend>
-        <label><input type="radio" name="order" value="asc" checked> Menor para o maior</label>
-        <label><input type="radio" name="order" value="desc"> Maior para o menor</label>
+        <label><input type="checkbox" name="order" value="asc"> Menor para o maior</label>
+        <label><input type="checkbox" name="order" value="desc"> Maior para o menor</label>
       </fieldset>
       <p id="rangeFeedback" role="status"></p>
       <div class="range-actions"><button type="button" id="rangeClear">Limpar intervalo</button><button id="rangeApply" type="submit">Aplicar</button></div>
@@ -22,6 +22,14 @@ window.createRamalRange = function (matchingRows, render, ready = () => true) {
   const dialog = $('rangeDialog');
   const start = $('ramalFrom'), end = $('ramalTo');
   let range = { from: '', to: '', order: '' };
+  const orders = [...dialog.querySelectorAll('input[name="order"]')];
+  for (const option of orders) {
+    option.onchange = () => {
+      if (option.checked) {
+        for (const other of orders) if (other !== option) other.checked = false;
+      }
+    };
+  }
 
   function matchesRange(item, { from, to }) {
     if (!from && !to) return true;
@@ -40,7 +48,7 @@ window.createRamalRange = function (matchingRows, render, ready = () => true) {
       else $('rangeLabel').textContent += order === 'asc' ? ' ↑' : ' ↓';
       $('rangeOpen').title = direction;
     } else $('rangeOpen').removeAttribute('title');
-    $('rangeOpen').classList.toggle('has-range', Boolean(order));
+    $('rangeOpen').classList.toggle('has-range', Boolean(from || to || order));
   }
 
   function previewRange() {
@@ -58,7 +66,7 @@ window.createRamalRange = function (matchingRows, render, ready = () => true) {
   $('rangeOpen').onclick = () => {
     start.value = range.from;
     end.value = range.to;
-    $('rangeForm').elements.order.value = range.order || 'asc';
+    for (const option of orders) option.checked = option.value === range.order;
     previewRange();
     dialog.showModal();
   };
@@ -67,7 +75,7 @@ window.createRamalRange = function (matchingRows, render, ready = () => true) {
     event.preventDefault();
     previewRange();
     if ($('rangeApply').disabled) return;
-    setRange(start.value.trim(), end.value.trim(), $('rangeForm').elements.order.value);
+    setRange(start.value.trim(), end.value.trim(), orders.find(option => option.checked)?.value);
     dialog.close();
     render();
   };
