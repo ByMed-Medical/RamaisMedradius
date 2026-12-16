@@ -8,7 +8,7 @@
   const sessionKey = 'medradius-admin-tab-session';
   const idleLimit = 15 * 60 * 1000;
   let sessionData = null, lastStoredActivity = 0;
-  function clearSession() { token = ''; sessionData = null; workstations.clear(); try { sessionStorage.removeItem(sessionKey); } catch (_) {} }
+  function clearSession() { token = ''; sessionData = null; workstations.clear(); rangeFilter.clear(); try { sessionStorage.removeItem(sessionKey); } catch (_) {} }
   function storeSession() { if (!sessionData) return; try { sessionStorage.setItem(sessionKey, JSON.stringify(sessionData)); } catch (_) {} }
   function markActivity() { if (!sessionData) return; const now = Date.now(); if (now - sessionData.lastActive >= idleLimit || now >= sessionData.expiresAt) { expireSession(); return; } sessionData.lastActive = now; if (now - lastStoredActivity > 5000) { storeSession(); lastStoredActivity = now; } }
   function expireSession() { if (!sessionData) return; const oldToken = token; clearSession(); rows = []; $('dashboard').hidden = true; $('logout').hidden = true; $('loginPanel').hidden = false; message('Sua sessão terminou. Entre novamente para continuar.'); if (oldToken) fetch(url + '/auth/v1/logout', {method:'POST', headers:{apikey:key, Authorization:'Bearer ' + oldToken}}).catch(() => {}); }
@@ -35,11 +35,26 @@
           const del = document.createElement('button'); del.type = 'button'; del.className = 'delete'; del.textContent = 'Excluir'; del.setAttribute('aria-label', `Excluir ramal ${r.ramal}, ${title.textContent}`); del.addEventListener('click', () => remove(r)); actions.append(edit,del); row.append(number,info,actions);
     return row;
   }
-  function render() {
+  const rangeFilter = window.createRamalRange(matchingRows, render);
+  const numericOrder = new Intl.Collator('pt-BR', { numeric: true });
+  function matchingRows(bounds) {
     const q = normalize($('adminSearch').value.trim());
+    const unit = $('adminUnitFilter').value;
+    return rows.filter(r => (!unit || r.local === unit) && rangeFilter.matchesRange(r, bounds) &&
+      (!q || [r.local,r.setor,r.subsetor,r.ramal,r.colaborador,workstations.get(r.id)]
+        .some(v => normalize(v).includes(q))));
+  }
+
+  function render() {
+    const q = $('adminSearch').value.trim();
     const expanded = new Set([...$('adminList').querySelectorAll('details[open]')].map(element => element.dataset.group));
     const unit = $('adminUnitFilter').value;
-    const filtered = rows.filter(r => (!unit || r.local === unit) && [r.local,r.setor,r.subsetor,r.ramal,r.colaborador,workstations.get(r.id)].some(v => normalize(v).includes(q)));
+    const bounds = rangeFilter.value;
+    const filtered = matchingRows(bounds);
+    if (bounds.order) {
+      const direction = bounds.order === 'desc' ? -1 : 1;
+      filtered.sort((a,b) => direction * numericOrder.compare(String(a.ramal).trim(), String(b.ramal).trim()));
+    }
     $('count').textContent = `${filtered.length} de ${rows.length} ramais`; $('adminList').replaceChildren();
     const opts = [...new Set(rows.map(r => r.local).filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR'));
     $('unitOptions').replaceChildren(...opts.map(value => { const o = document.createElement('option'); o.value = value; return o; }));
@@ -54,18 +69,23 @@
       button.append(label, check); button.addEventListener('click', () => { unitFilter.value = value; $('unitDropdown').open = false; render(); $('unitDropdown').querySelector('summary').focus(); }); menuOptions.append(button);
     }
     $('adminList').classList.toggle('view-cards', adminView === 'cards'); $('adminList').classList.toggle('view-list', adminView === 'list');
-    $('adminViewHelp').textContent = adminView === 'grouped' ? 'Escolha uma unidade e depois um setor para ver e editar os ramais.' : 'Selecione Editar para alterar um ramal ou Excluir para removê-lo.';
+    $('adminViewHelp').textContent = adminView === 'grouped' && !bounds.order ? 'Escolha uma unidade e depois um setor para ver e editar os ramais.' : 'Selecione Editar para alterar um ramal ou Excluir para removê-lo.';
     if (!filtered.length) { const empty = document.createElement('p'); empty.className = 'admin-empty'; empty.textContent = 'Nenhum ramal encontrado. Tente buscar por outro termo.'; $('adminList').append(empty); return; }
     if (adminView !== 'grouped') { for (const r of filtered) $('adminList').append(makeRamalRow(r, true)); return; }
     const groups = new Map();
-    for (const r of filtered) { const unit = r.local || 'Unidade não informada'; const sector = r.setor || 'Setor não informado'; if (!groups.has(unit)) groups.set(unit, new Map()); const sectors = groups.get(unit); if (!sectors.has(sector)) sectors.set(sector, []); sectors.get(sector).push(r); }
+    for (const r of filtered) { const unit = r.local || 'Unidade não informada'; const sector = bounds.order ? '' : (r.setor || 'Setor não informado'); if (!groups.has(unit)) groups.set(unit, new Map()); const sectors = groups.get(unit); if (!sectors.has(sector)) sectors.set(sector, []); sectors.get(sector).push(r); }
     const ordered = entries => [...entries].sort((a,b) => a[0].localeCompare(b[0], 'pt-BR', { sensitivity:'base', numeric:true }));
     function heading(label, count) { const summary = document.createElement('summary'); const name = document.createElement('strong'); name.textContent = label; const meta = document.createElement('span'); meta.className = 'group-count'; meta.textContent = `${count} ${count === 1 ? 'ramal' : 'ramais'}`; summary.append(name, meta); return summary; }
     for (const [unit, sectors] of ordered(groups)) {
-      const unitKey = 'unit:' + unit; const unitGroup = document.createElement('details'); unitGroup.className = 'unit-group'; unitGroup.dataset.group = unitKey; unitGroup.open = !!q || expanded.has(unitKey);
+      const unitKey = 'unit:' + unit; const unitGroup = document.createElement('details'); unitGroup.className = 'unit-group'; unitGroup.dataset.group = unitKey; unitGroup.open = !!bounds.order || !!q || expanded.has(unitKey);
       const count = [...sectors.values()].reduce((n, list) => n + list.length, 0); unitGroup.append(heading(unit, count));
       const unitBody = document.createElement('div'); unitBody.className = 'unit-group-body';
-      for (const [sector, items] of ordered(sectors)) {
+      if (bounds.order) {
+        const list = document.createElement('div');
+        list.className = 'sector-group-body';
+        for (const row of sectors.get('')) list.append(makeRamalRow(row, true));
+        unitBody.append(list);
+      } else for (const [sector, items] of ordered(sectors)) {
         const sectorKey = 'sector:' + JSON.stringify([unit, sector]); const sectorGroup = document.createElement('details'); sectorGroup.className = 'sector-group'; sectorGroup.dataset.group = sectorKey; sectorGroup.open = !!q || expanded.has(sectorKey); sectorGroup.append(heading(sector, items.length));
         const sectorBody = document.createElement('div'); sectorBody.className = 'sector-group-body';
         for (const r of items) {

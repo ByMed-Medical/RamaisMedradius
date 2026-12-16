@@ -73,17 +73,8 @@
         const number = document.createElement('div'); number.className = 'result-number'; const caption = document.createElement('small'); caption.textContent = 'Ramal'; const value = document.createElement('strong'); value.textContent = item.ramal || '—'; number.append(caption,value);
         const button = document.createElement('button'); button.className = 'copy-button'; button.type = 'button'; button.textContent = 'Copiar'; button.setAttribute('aria-label', 'Copiar ramal ' + item.ramal + ', ' + (item.setor || 'setor não informado')); button.addEventListener('click', () => copy(item.ramal)); action.append(number,button); card.append(details,action);return card;
   }
-  const dialog = $('rangeDialog');
-  const start = $('ramalFrom'), end = $('ramalTo');
-  let range = { from: '', to: '', order: '' };
-
-  function matchesRange(item, { from, to }) {
-    if (!from && !to) return true;
-    const number = item.ramal.trim();
-    return /^\d+$/.test(number) && (!from || Number(number) >= Number(from)) &&
-      (!to || Number(number) <= Number(to));
-  }
-
+  const rangeFilter = window.createRamalRange(matchingRows, render, () => state.status === 'ready');
+  const { dialog, matchesRange, previewRange } = rangeFilter;
   function matchingRows(bounds) {
     const query = normalize($('search').value.trim()), unit = $('unitFilter').value;
     return state.data.filter(x => (!unit || x.local === unit) &&
@@ -92,55 +83,11 @@
         .some(value => normalize(value).includes(query))));
   }
 
-  function setRange(from, to, order = '') {
-    range = { from, to, order };
-    $('rangeLabel').textContent = from && to ? 'Ramais ' + from + ' a ' + to :
-      from ? 'A partir de ' + from : to ? 'Até ' + to : 'Intervalo de ramais';
-    if (order) {
-      const direction = order === 'asc' ? 'Menor para o maior' : 'Maior para o menor';
-      if (!from && !to) $('rangeLabel').textContent = direction;
-      else $('rangeLabel').textContent += order === 'asc' ? ' ↑' : ' ↓';
-      $('rangeOpen').title = direction;
-    } else $('rangeOpen').removeAttribute('title');
-    $('rangeOpen').classList.toggle('has-range', Boolean(order));
-  }
-
-  function previewRange() {
-    const from = start.value.trim(), to = end.value.trim();
-    const invalid = !/^\d*$/.test(from) || !/^\d*$/.test(to);
-    const error = invalid ? 'Use apenas números.' :
-      from && to && Number(from) > Number(to) ? 'O início deve ser menor ou igual ao fim.' : '';
-    for (const field of [start, end]) field.setAttribute('aria-invalid', String(Boolean(error)));
-    $('rangeApply').disabled = Boolean(error);
-    const count = matchingRows({ from, to }).length;
-    $('rangeFeedback').textContent = error || (state.status !== 'ready' ? 'Informe um ou os dois limites.' :
-      count === 1 ? '1 ramal encontrado' : count + ' ramais encontrados');
-  }
-
-  $('rangeOpen').onclick = () => {
-    start.value = range.from;
-    end.value = range.to;
-    $('rangeForm').elements.order.value = range.order || 'asc';
-    previewRange();
-    dialog.showModal();
-  };
-  $('rangeForm').oninput = previewRange;
-  $('rangeForm').onsubmit = event => {
-    event.preventDefault();
-    previewRange();
-    if ($('rangeApply').disabled) return;
-    setRange(start.value.trim(), end.value.trim(), $('rangeForm').elements.order.value);
-    dialog.close();
-    render();
-  };
-  $('rangeClear').onclick = () => { setRange('', ''); dialog.close(); render(); };
-  $('rangeClose').onclick = () => dialog.close();
-  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-
   function render() {
     if (state.status !== 'ready') { $('emptyState').hidden = true; $('errorState').hidden = state.status !== 'error'; return; }
     $('errorState').hidden = true;
     syncDropdown('unitFilter'); syncDropdown('sectorFilter');
+    const range = rangeFilter.value;
     if (dialog.open) previewRange();
     const expandSectors = Boolean($('search').value.trim() || state.selectedSectors.size);
     const expandUnits = Boolean(expandSectors || $('unitFilter').value || range.order);
@@ -199,7 +146,7 @@
     } catch (_) { toast('Não foi possível copiar. Selecione o número manualmente.'); }
   }
   let toastTimer; function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3000); }
-  function reset() { $('search').value = ''; setRange('', ''); $('unitFilter').value = ''; state.selectedSectors.clear(); updateSectors(); render(); $('search').focus(); }
+  function reset() { $('search').value = ''; rangeFilter.clear(); $('unitFilter').value = ''; state.selectedSectors.clear(); updateSectors(); render(); $('search').focus(); }
   async function load() {
     state.status = 'loading'; $('errorState').hidden = true; $('emptyState').hidden = true; $('results').replaceChildren(); $('resultInfo').textContent = 'Carregando diretório...';
     try {

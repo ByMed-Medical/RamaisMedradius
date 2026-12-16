@@ -32,3 +32,11 @@ body:has(#loginPanel:not([hidden])) .login-layout{margin:0 auto}
 .admin-panel .unit-dropdown-search{position:sticky;top:-6px;z-index:1;width:100%;margin:0 0 5px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px}.unit-dropdown-options{display:grid;gap:3px}.unit-dropdown-empty{margin:0;padding:12px;color:var(--muted);font-size:13px}
 /* Dados técnicos somente na administração. */
 .contact-columns,.contact-editor-row{grid-template-columns:repeat(3,minmax(0,1fr)) 36px}.admin-contact,.sector-group-body .admin-contact,.admin-list.view-cards>.admin-row .admin-contact,.admin-list.view-list>.admin-row .admin-contact{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-contact span{overflow-wrap:anywhere}@media(max-width:600px){.admin-header .header-actions{flex-wrap:wrap;justify-content:flex-end}.contact-editor-row{grid-template-columns:1fr 1fr}.contact-editor-row label:nth-child(3){grid-column:1/-1}.contact-remove{grid-column:auto}.admin-contact,.sector-group-body .admin-contact,.admin-list.view-cards>.admin-row .admin-contact,.admin-list.view-list>.admin-row .admin-contact{grid-template-columns:1fr;gap:3px}.admin-contact-heading{display:none!important}}
+
+.admin-view-toolbar{flex-wrap:wrap;gap:14px}
+.admin-view-toolbar .admin-view-picker{margin-left:auto}
+.admin-view-toolbar #rangeOpen{min-height:42px;background:var(--bg)}
+.admin-view-toolbar #rangeOpen.has-range,.admin-view-toolbar #rangeOpen:hover{background:var(--surface2)}
+#rangeDialog label{margin:0}
+#rangeDialog .range-order input{width:auto;padding:0}
+@media(max-width:850px){.admin-view-toolbar #rangeOpen{flex:auto;max-width:100%}.admin-view-toolbar .admin-view-picker{margin-left:0}}
