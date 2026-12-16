@@ -56,6 +56,11 @@
         <label>De<input id="ramalFrom" inputmode="numeric" maxlength="15" placeholder="Ex.: 100" autocomplete="off" aria-describedby="rangeFeedback" autofocus></label>
         <label>Até<input id="ramalTo" inputmode="numeric" maxlength="15" placeholder="Ex.: 200" autocomplete="off" aria-describedby="rangeFeedback"></label>
       </div>
+      <fieldset class="range-order">
+        <legend>Ordem dos ramais</legend>
+        <label><input type="radio" name="order" value="asc" checked> Menor para o maior</label>
+        <label><input type="radio" name="order" value="desc"> Maior para o menor</label>
+      </fieldset>
       <p id="rangeFeedback" role="status"></p>
       <div class="range-actions"><button type="button" id="rangeClear">Limpar intervalo</button><button id="rangeApply" type="submit">Aplicar</button></div>
     </form>

@@ -75,7 +75,7 @@
   }
   const dialog = $('rangeDialog');
   const start = $('ramalFrom'), end = $('ramalTo');
-  let range = { from: '', to: '' };
+  let range = { from: '', to: '', order: '' };
 
   function matchesRange(item, { from, to }) {
     if (!from && !to) return true;
@@ -92,11 +92,17 @@
         .some(value => normalize(value).includes(query))));
   }
 
-  function setRange(from, to) {
-    range = { from, to };
+  function setRange(from, to, order = '') {
+    range = { from, to, order };
     $('rangeLabel').textContent = from && to ? 'Ramais ' + from + ' a ' + to :
       from ? 'A partir de ' + from : to ? 'Até ' + to : 'Intervalo de ramais';
-    $('rangeOpen').classList.toggle('has-range', Boolean(from || to));
+    if (order) {
+      const direction = order === 'asc' ? 'Menor para o maior' : 'Maior para o menor';
+      if (!from && !to) $('rangeLabel').textContent = direction;
+      else $('rangeLabel').textContent += order === 'asc' ? ' ↑' : ' ↓';
+      $('rangeOpen').title = direction;
+    } else $('rangeOpen').removeAttribute('title');
+    $('rangeOpen').classList.toggle('has-range', Boolean(order));
   }
 
   function previewRange() {
@@ -114,6 +120,7 @@
   $('rangeOpen').onclick = () => {
     start.value = range.from;
     end.value = range.to;
+    $('rangeForm').elements.order.value = range.order || 'asc';
     previewRange();
     dialog.showModal();
   };
@@ -122,7 +129,7 @@
     event.preventDefault();
     previewRange();
     if ($('rangeApply').disabled) return;
-    setRange(start.value.trim(), end.value.trim());
+    setRange(start.value.trim(), end.value.trim(), $('rangeForm').elements.order.value);
     dialog.close();
     render();
   };
@@ -135,7 +142,15 @@
     $('errorState').hidden = true;
     syncDropdown('unitFilter'); syncDropdown('sectorFilter');
     if (dialog.open) previewRange();
-    const items = matchingRows(range).sort((a,b) => compare(a.local,b.local) || compare(a.setor,b.setor) || compare(a.ramal,b.ramal));
+    const expandSectors = Boolean($('search').value.trim() || state.selectedSectors.size);
+    const expandUnits = Boolean(expandSectors || $('unitFilter').value || range.order);
+    const items = matchingRows(range).sort((a,b) => {
+      const unitOrder = compare(a.local,b.local);
+      if (unitOrder) return unitOrder;
+      const numberOrder = compare(a.ramal.trim(), b.ramal.trim());
+      if (!range.order) return compare(a.setor,b.setor) || numberOrder;
+      return (range.order === 'desc' ? -numberOrder : numberOrder) || compare(a.setor,b.setor);
+    });
     $('resultInfo').textContent = `${items.length} ${items.length === 1 ? 'ramal encontrado' : 'ramais encontrados'}`;
     const expanded = new Set([...$('results').querySelectorAll('details[open]')].map(item => item.dataset.group));
     $('results').replaceChildren(); $('emptyState').hidden = items.length !== 0;
@@ -143,12 +158,20 @@
     for (const item of items) { const name = item.local || 'Unidade não informada'; if (!groups.has(name)) groups.set(name, []); groups.get(name).push(item); }
     if (state.view === 'grouped') {
       for (const [name, entries] of groups) {
-        const unitGroup = document.createElement('details'); unitGroup.className = 'directory-unit-group'; unitGroup.dataset.group = 'unit:' + name; unitGroup.open = !!query || !!unit || sector.size > 0 || expanded.has(unitGroup.dataset.group);
+        const unitGroup = document.createElement('details'); unitGroup.className = 'directory-unit-group'; unitGroup.dataset.group = 'unit:' + name; unitGroup.open = expandUnits || expanded.has(unitGroup.dataset.group);
         const summary = document.createElement('summary'); const label = document.createElement('strong'); label.textContent = shortUnit(name); const count = document.createElement('span'); count.className = 'directory-expand-count'; count.textContent = entries.length + (entries.length === 1 ? ' ramal' : ' ramais'); summary.append(label,count); unitGroup.append(summary);
+        if (range.order) {
+          const cards = document.createElement('div');
+          cards.className = 'directory-cards directory-unit-body';
+          for (const item of entries) cards.append(makeDirectoryCard(item));
+          unitGroup.append(cards);
+          $('results').append(unitGroup);
+          continue;
+        }
         const body = document.createElement('div'); body.className = 'directory-unit-body'; const sectors = new Map();
         for (const item of entries) { const sectorName = item.setor || 'Setor não informado'; if (!sectors.has(sectorName)) sectors.set(sectorName, []); sectors.get(sectorName).push(item); }
         for (const [sectorName, sectorItems] of sectors) {
-          const sectorGroup = document.createElement('details'); sectorGroup.className = 'directory-sector-group'; sectorGroup.dataset.group = 'sector:' + JSON.stringify([name,sectorName]); sectorGroup.open = !!query || sector.size > 0 || expanded.has(sectorGroup.dataset.group);
+          const sectorGroup = document.createElement('details'); sectorGroup.className = 'directory-sector-group'; sectorGroup.dataset.group = 'sector:' + JSON.stringify([name,sectorName]); sectorGroup.open = expandSectors || expanded.has(sectorGroup.dataset.group);
           const sectorSummary = document.createElement('summary'); const sectorLabel = document.createElement('strong'); sectorLabel.textContent = sectorName; const sectorCount = document.createElement('span'); sectorCount.className = 'directory-expand-count'; sectorCount.textContent = sectorItems.length + (sectorItems.length === 1 ? ' ramal' : ' ramais'); sectorSummary.append(sectorLabel,sectorCount); sectorGroup.append(sectorSummary);
           const cards = document.createElement('div'); cards.className = 'directory-cards directory-sector-cards'; for (const item of sectorItems) cards.append(makeDirectoryCard(item)); sectorGroup.append(cards); body.append(sectorGroup);
         }
