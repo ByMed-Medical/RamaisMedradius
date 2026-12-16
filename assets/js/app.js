@@ -73,19 +73,72 @@
         const number = document.createElement('div'); number.className = 'result-number'; const caption = document.createElement('small'); caption.textContent = 'Ramal'; const value = document.createElement('strong'); value.textContent = item.ramal || '—'; number.append(caption,value);
         const button = document.createElement('button'); button.className = 'copy-button'; button.type = 'button'; button.textContent = 'Copiar'; button.setAttribute('aria-label', 'Copiar ramal ' + item.ramal + ', ' + (item.setor || 'setor não informado')); button.addEventListener('click', () => copy(item.ramal)); action.append(number,button); card.append(details,action);return card;
   }
+  const dialog = $('rangeDialog');
+  const start = $('ramalFrom'), end = $('ramalTo');
+  let range = { from: '', to: '' };
+
+  function matchesRange(item, { from, to }) {
+    if (!from && !to) return true;
+    const number = item.ramal.trim();
+    return /^\d+$/.test(number) && (!from || Number(number) >= Number(from)) &&
+      (!to || Number(number) <= Number(to));
+  }
+
+  function matchingRows(bounds) {
+    const query = normalize($('search').value.trim()), unit = $('unitFilter').value;
+    return state.data.filter(x => (!unit || x.local === unit) &&
+      (!state.selectedSectors.size || state.selectedSectors.has(x.setor)) &&
+      matchesRange(x, bounds) && (!query || [x.ramal, x.local, x.setor, x.subsetor, x.colaborador]
+        .some(value => normalize(value).includes(query))));
+  }
+
+  function setRange(from, to) {
+    range = { from, to };
+    $('rangeLabel').textContent = from && to ? 'Ramais ' + from + ' a ' + to :
+      from ? 'A partir de ' + from : to ? 'Até ' + to : 'Intervalo de ramais';
+    $('rangeOpen').classList.toggle('has-range', Boolean(from || to));
+  }
+
+  function previewRange() {
+    const from = start.value.trim(), to = end.value.trim();
+    const invalid = !/^\d*$/.test(from) || !/^\d*$/.test(to);
+    const error = invalid ? 'Use apenas números.' :
+      from && to && Number(from) > Number(to) ? 'O início deve ser menor ou igual ao fim.' : '';
+    for (const field of [start, end]) field.setAttribute('aria-invalid', String(Boolean(error)));
+    $('rangeApply').disabled = Boolean(error);
+    const count = matchingRows({ from, to }).length;
+    $('rangeFeedback').textContent = error || (state.status !== 'ready' ? 'Informe um ou os dois limites.' :
+      count === 1 ? '1 ramal encontrado' : count + ' ramais encontrados');
+  }
+
+  $('rangeOpen').onclick = () => {
+    start.value = range.from;
+    end.value = range.to;
+    previewRange();
+    dialog.showModal();
+  };
+  $('rangeForm').oninput = previewRange;
+  $('rangeForm').onsubmit = event => {
+    event.preventDefault();
+    previewRange();
+    if ($('rangeApply').disabled) return;
+    setRange(start.value.trim(), end.value.trim());
+    dialog.close();
+    render();
+  };
+  $('rangeClear').onclick = () => { setRange('', ''); dialog.close(); render(); };
+  $('rangeClose').onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+
   function render() {
     if (state.status !== 'ready') { $('emptyState').hidden = true; $('errorState').hidden = state.status !== 'error'; return; }
     $('errorState').hidden = true;
     syncDropdown('unitFilter'); syncDropdown('sectorFilter');
-    const query = normalize($('search').value.trim()), unit = $('unitFilter').value, sector = state.selectedSectors;
-    const from = $('ramalFrom').value, to = $('ramalTo').value;
-    const invalidRange = Boolean(from && to && Number(from) > Number(to));
-    $('rangeError').hidden = !invalidRange;
-    $('ramalFrom').setAttribute('aria-invalid', String(invalidRange)); $('ramalTo').setAttribute('aria-invalid', String(invalidRange));
-    const items = state.data.filter(x => { const value = x.ramal.trim(); const numeric = /^\d+$/.test(value); return !invalidRange && (!from && !to || numeric && (!from || Number(value) >= Number(from)) && (!to || Number(value) <= Number(to))) && (!unit || x.local === unit) && (sector.size === 0 || sector.has(x.setor)) && (!query || [x.ramal, x.local, x.setor, x.subsetor, x.colaborador].some(value => normalize(value).includes(query))); }).sort((a,b) => compare(a.local,b.local) || compare(a.setor,b.setor) || compare(a.ramal,b.ramal));
+    if (dialog.open) previewRange();
+    const items = matchingRows(range).sort((a,b) => compare(a.local,b.local) || compare(a.setor,b.setor) || compare(a.ramal,b.ramal));
     $('resultInfo').textContent = `${items.length} ${items.length === 1 ? 'ramal encontrado' : 'ramais encontrados'}`;
     const expanded = new Set([...$('results').querySelectorAll('details[open]')].map(item => item.dataset.group));
-    $('results').replaceChildren(); $('emptyState').hidden = invalidRange || items.length !== 0;
+    $('results').replaceChildren(); $('emptyState').hidden = items.length !== 0;
     const groups = new Map();
     for (const item of items) { const name = item.local || 'Unidade não informada'; if (!groups.has(name)) groups.set(name, []); groups.get(name).push(item); }
     if (state.view === 'grouped') {
@@ -123,7 +176,7 @@
     } catch (_) { toast('Não foi possível copiar. Selecione o número manualmente.'); }
   }
   let toastTimer; function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3000); }
-  function reset() { $('search').value = ''; $('ramalFrom').value = ''; $('ramalTo').value = ''; $('unitFilter').value = ''; state.selectedSectors.clear(); updateSectors(); render(); $('search').focus(); }
+  function reset() { $('search').value = ''; setRange('', ''); $('unitFilter').value = ''; state.selectedSectors.clear(); updateSectors(); render(); $('search').focus(); }
   async function load() {
     state.status = 'loading'; $('errorState').hidden = true; $('emptyState').hidden = true; $('results').replaceChildren(); $('resultInfo').textContent = 'Carregando diretório...';
     try {
@@ -151,10 +204,10 @@
   function setTheme(dark) { document.body.classList.toggle('dark', dark); document.querySelector('.theme-label').textContent = dark ? 'Claro' : 'Escuro'; $('themeToggle').setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro'); try { localStorage.setItem('medradius-theme', dark ? 'dark' : 'light'); } catch (_) {} }
   let savedTheme; try { savedTheme = localStorage.getItem('medradius-theme'); } catch (_) {} setTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
   $('themeToggle').addEventListener('click', () => setTheme(!document.body.classList.contains('dark')));
-  for (const id of ['ramalFrom', 'ramalTo']) $(id).addEventListener('input', event => { event.target.value = event.target.value.replace(/\D/g, ''); render(); });
+
   $('search').addEventListener('input', render); $('unitFilter').addEventListener('change', () => { updateSectors(); render(); }); $('sectorFilter').addEventListener('change', render);
   $('clearFilters').addEventListener('click', reset); $('emptyClear').addEventListener('click', reset); $('retry').addEventListener('click', load);
   ['grouped','cards','list'].forEach(view => $(view + 'Button').addEventListener('click', () => { state.view = view; $('results').classList.toggle('list', view === 'list'); ['grouped','cards','list'].forEach(name => { $(name + 'Button').classList.toggle('active', name === view); $(name + 'Button').setAttribute('aria-pressed', String(name === view)); }); render(); }));
-  document.addEventListener('keydown', event => { if (event.key === '/' && !event.ctrlKey && !event.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); if ($('directoryView').hidden) location.hash = '#diretorio'; $('search').focus(); } });
+  document.addEventListener('keydown', event => { if (!dialog.open && event.key === '/' && !event.ctrlKey && !event.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); if ($('directoryView').hidden) location.hash = '#diretorio'; $('search').focus(); } });
   window.addEventListener('hashchange', route); load();
 })();
